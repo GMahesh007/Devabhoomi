@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Devabhumi — Sacred Temples of India</title>
+  <meta name="description"
+    content="Explore the ancient temples of India, discover their rich history, and test your knowledge with our temple quiz." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <link rel="icon" href="img/favicon.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="css/devabhumi.css" />
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">🙏</span>
+        <span class="logo-text">Devabhumi</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#temples" class="nav-link">Temples</a>
+        <a href="#search-section" class="nav-link">Search</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#quiz-section" class="nav-link nav-link-quiz">
+          <i class="fas fa-scroll"></i> Take Quiz
+        </a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">🙏 Welcome to the Sacred Land</p>
+      <h1 class="hero-title">
+        Discover the <span class="gradient-text">Divine Temples</span> of India
+      </h1>
+      <p class="hero-desc">
+        Journey through centuries of spiritual heritage. Explore breathtaking temples, uncover ancient stories, and
+        immerse yourself in India's sacred traditions.
+      </p>
+      <div class="hero-actions">
+        <a href="#temples" class="btn btn-primary">
+          <i class="fas fa-gopuram"></i> Explore Temples
+        </a>
+        <a href="#quiz-section" class="btn btn-outline">
+          <i class="fas fa-scroll"></i> Take the Quiz
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="statTemples">10+</span>
+          <span class="stat-label">Sacred Temples</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1000+</span>
+          <span class="stat-label">Years of History</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">28+</span>
+          <span class="stat-label">States Covered</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH SECTION ===== -->
+  <section class="search-section" id="search-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fas fa-search"></i> Search &amp; Discover</p>
+        <h2 class="section-title">Find Any <span class="gradient-text">Temple</span></h2>
+        <p class="section-desc">Search from thousands of Hindu temples across India using our powered search</p>
+      </div>
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="templeSearchInput"
+            placeholder="Search for temples... (e.g., Tirupati, Kedarnath, Meenakshi)" autocomplete="off" />
+          <button class="search-btn" id="searchBtn">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="search-suggestions">
+          <span class="search-tag" data-query="Shiva">🔱 Shiva Temples</span>
+          <span class="search-tag" data-query="Vishnu">🙏 Vishnu Temples</span>
+          <span class="search-tag" data-query="Ganesh">🐘 Ganesh Temples</span>
+          <span class="search-tag" data-query="Devi">🌸 Devi Temples</span>
+          <span class="search-tag" data-query="Murugan">⚔️ Murugan Temples</span>
+        </div>
+      </div>
+      <div class="search-results-info" id="searchResultsInfo" style="display:none;">
+        <span id="searchResultsCount"></span>
+      </div>
+      <div class="search-results-grid" id="searchResultsGrid"></div>
+      <div class="search-loading" id="searchLoading" style="display:none;">
+        <div class="loader-ring">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <p>Searching sacred temples...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLES SECTION ===== -->
+  <section class="temples-section" id="temples">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fas fa-gopuram"></i> Sacred Places</p>
+        <h2 class="section-title">Explore <span class="gradient-text">Ancient Temples</span></h2>
+        <p class="section-desc">Hover over each temple to discover its rich history and divine significance</p>
+      </div>
+      <div class="temples-filter">
+        <button class="filter-btn active" data-filter="all">All Temples</button>
+        <button class="filter-btn" data-filter="Tamil Nadu">Tamil Nadu</button>
+        <button class="filter-btn" data-filter="Andhra Pradesh">Andhra Pradesh</button>
+        <button class="filter-btn" data-filter="Karnataka">Karnataka</button>
+        <button class="filter-btn" data-filter="Kerala">Kerala</button>
+        <button class="filter-btn" data-filter="other">Others</button>
+      </div>
+      <div class="temples-grid" id="templesGrid">
+        <!-- Temple cards will be injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLE DETAIL MODAL ===== -->
+  <div class="temple-modal" id="templeModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="Temple" />
+          <div class="modal-image-overlay">
+            <span class="modal-location" id="modalLocation"></span>
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2 id="modalTitle"></h2>
+          <div class="modal-meta">
+            <span><i class="fas fa-map-marker-alt"></i> <span id="modalAddress"></span></span>
+            <span><i class="fas fa-landmark"></i> <span id="modalState"></span></span>
+          </div>
+          <div class="modal-description" id="modalDescription"></div>
+          <div class="modal-architecture" id="modalArchitecture" style="display:none;">
+            <h3><i class="fas fa-building-columns"></i> Architecture</h3>
+            <div id="modalArchitectureContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fas fa-images"></i> Gallery</p>
+        <h2 class="section-title">Visual <span class="gradient-text">Splendor</span></h2>
+        <p class="section-desc">Capturing the divine beauty of India's sacred places</p>
+      </div>
+      <div class="gallery-grid">
+        <!-- <div class="gallery-item gallery-item-lg">
+          <img src="img/img01 (1).jpg" alt="Temple Gallery 1" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div> -->
+        <div class="gallery-item">
+          <img src="img/img01 (2).jpg" alt="Temple Gallery 2" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <!-- <div class="gallery-item">
+          <img src="img/img01 (3).jpg" alt="Temple Gallery 3" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div> -->
+        <!-- <div class="gallery-item gallery-item-lg">
+          <img src="img/img01 (4).jpg" alt="Temple Gallery 4" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div> -->
+        <div class="gallery-item">
+          <img src="img/img01 (5).jpg" alt="Temple Gallery 5" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="img/img01 (6).jpg" alt="Temple Gallery 6" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="img/img01 (7).jpg" alt="Temple Gallery 7" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <!-- <div class="gallery-item">
+            <img src="img/img01 (8).jpg" alt="Temple Gallery 8" loading="lazy" />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div> -->
+        <div class="gallery-item gallery-item-lg">
+          <img src="img/img01 (9).jpg" alt="Temple Gallery 9" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="img/img01 (10).jpg" alt="Temple Gallery 10" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="img/img01 (11).jpg" alt="Temple Gallery 11" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <!-- <div class="gallery-item">
+          <img src="img/img01 (12).jpg" alt="Temple Gallery 12" loading="lazy" />
+          <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        </div> -->
+      </div>
+    </div>
+    <!-- Gallery Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close"><i class="fas fa-times"></i></button>
+      <img src="" alt="" id="lightboxImg" />
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="img/img01 (3).jpg" alt="About Devabhumi" />
+          <div class="about-image-badge">
+            <span class="badge-number">5000+</span>
+            <span class="badge-text">Years of Heritage</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="section-tag"><i class="fas fa-om"></i> About Devabhumi</p>
+          <h2 class="section-title">Preserving India's <span class="gradient-text">Sacred Heritage</span></h2>
+          <p class="about-text">
+            Devabhumi is dedicated to celebrating and documenting the rich temple heritage of India.
+            From the majestic Dravidian gopurams of South India to the ancient shrines of the Himalayas,
+            we bring you closer to the divine stories etched in stone over millennia.
+          </p>
+          <p class="about-text">
+            Our platform showcases detailed histories, architectural marvels, and spiritual significance
+            of temples across every state of India. Each temple carries within it centuries of devotion,
+            artistry, and cultural legacy.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+              <div>
+                <h4>Rich History</h4>
+                <p>Detailed accounts of every temple's origin and legacy</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon"><i class="fas fa-building-columns"></i></div>
+              <div>
+                <h4>Architecture</h4>
+                <p>Explore Dravidian, Nagara, and Vesara styles</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <h4>Knowledge Quiz</h4>
+                <p>Test your knowledge and earn certificates</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SECTION ===== -->
+  <section class="quiz-section" id="quiz-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fas fa-scroll"></i> Temple Knowledge Quiz</p>
+        <h2 class="section-title">Test Your <span class="gradient-text">Sacred Knowledge</span></h2>
+        <p class="section-desc">Answer 10 questions about Indian temples. Score 6 or more to earn your certificate!</p>
+      </div>
+
+      <!-- Quiz Entry -->
+      <div class="quiz-entry" id="quizEntry">
+        <div class="quiz-entry-card">
+          <div class="quiz-entry-icon">📜</div>
+          <h3>Ready to Begin?</h3>
+          <p>Enter your name to start the Temple Knowledge Quiz. You'll be asked 10 questions about India's sacred
+            temples. Score 6 or above to pass and receive a personalized certificate!</p>
+          <div class="quiz-input-group">
+            <input type="text" id="quizUserName" placeholder="Enter your full name" />
+          </div>
+          <button class="btn btn-primary btn-lg" id="startQuizBtn">
+            <i class="fas fa-play"></i> Start Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Questions -->
+      <div class="quiz-questions" id="quizQuestions" style="display:none;">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+          <span class="quiz-progress-text" id="quizProgressText">Question 1 of 10</span>
+        </div>
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-question-number" id="quizQNumber">Q1</div>
+          <h3 class="quiz-question-text" id="quizQuestionText"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn btn-outline" id="quizPrevBtn" disabled>
+            <i class="fas fa-arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-primary" id="quizNextBtn">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="btn btn-primary btn-submit" id="quizSubmitBtn" style="display:none;">
+            <i class="fas fa-check-circle"></i> Submit Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Results -->
+      <div class="quiz-results" id="quizResults" style="display:none;">
+        <div class="results-card" id="resultsCard">
+          <div class="results-icon" id="resultsIcon"></div>
+          <h3 id="resultsTitle"></h3>
+          <div class="results-score">
+            <div class="score-circle" id="scoreCircle">
+              <svg viewBox="0 0 100 100">
+                <circle class="score-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="score-fill" cx="50" cy="50" r="45" id="scoreFillCircle"></circle>
+              </svg>
+              <span class="score-text" id="scoreText">0/10</span>
+            </div>
+          </div>
+          <p class="results-message" id="resultsMessage"></p>
+          <div class="results-actions" id="resultsActions"></div>
+        </div>
+      </div>
+
+      <!-- Certificate Preview -->
+      <div class="certificate-preview" id="certificatePreview" style="display:none;">
+        <div class="certificate" id="certificate">
+          <div class="cert-border">
+            <div class="cert-inner">
+              <div class="cert-watermark">🙏</div>
+              <div class="cert-header">
+                <div class="cert-logo">🕉️</div>
+                <h2>CERTIFICATE OF ACHIEVEMENT</h2>
+                <p class="cert-subtitle">Devabhumi Temple Knowledge Quiz</p>
+                <div class="cert-line"></div>
+              </div>
+              <div class="cert-body">
+                <p class="cert-presented">This certificate is proudly presented to</p>
+                <h1 class="cert-name" id="certName"></h1>
+                <p class="cert-text">
+                  For successfully completing the <strong>Temple Knowledge Quiz</strong>
+                  on the topic of <strong id="certTopic">Indian Temple Heritage</strong>
+                </p>
+                <div class="cert-details">
+                  <div class="cert-detail">
+                    <span class="cert-label">Score</span>
+                    <span class="cert-value" id="certScore"></span>
+                  </div>
+                  <div class="cert-detail">
+                    <span class="cert-label">Date & Time</span>
+                    <span class="cert-value" id="certDate"></span>
+                  </div>
+                  <div class="cert-detail">
+                    <span class="cert-label">Temple Focus</span>
+                    <span class="cert-value" id="certTemple">Sacred Temples of India</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cert-footer">
+                <div class="cert-quote" id="certQuote"></div>
+                <div class="cert-signatures">
+                  <div class="cert-signature">
+                    <div class="cert-sig-line"></div>
+                    <p>Devabhumi</p>
+                    <small>Temple Heritage Platform</small>
+                  </div>
+                  <div class="cert-seal">
+                    <div class="seal-circle">
+                      <span>✓</span>
+                      <small>VERIFIED</small>
+                    </div>
+                  </div>
+                  <div class="cert-signature">
+                    <div class="cert-sig-line"></div>
+                    <p>Assessment Board</p>
+                    <small>Quiz Certification</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn btn-primary btn-lg" id="downloadCertBtn">
+            <i class="fas fa-download"></i> Download Certificate (PDF)
+          </button>
+          <button class="btn btn-outline" id="retakeQuizBtn">
+            <i class="fas fa-redo"></i> Take Another Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP SECTION ===== -->
+  <section class="map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.578840605945!2d79.0236627751022!3d14.393762286068425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb33f9dc5df8e8d%3A0xe9d6e0dfcd55472e!2sSri%20Vontimitta%20Kodanda%20Rama%20Swamy%20Temple!5e0!3m2!1sen!2sin!4v1773655848169!5m2!1sen!2sin"
+      width="100%" height="400" style="border:0" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-tag"><i class="fas fa-envelope"></i> Get in Touch</p>
+        <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Let's Connect</h3>
+          <p>Have questions about a temple? Want to contribute? We'd love to hear from you.</p>
+          <div class="contact-info-items">
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <h4>Address</h4>
+                <p>Cultural Heritage Org, Kadapa 516002, Andhra Pradesh, India</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <p>prajwalmarthanda@gmail.com</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 6305152102</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <form action="/" method="post" autocomplete="off" id="contactForm">
+            <h3>Send us a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" name="name" placeholder="Your Name" required id="contactName" />
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" placeholder="Your Email" required id="contactEmail" />
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="tel" name="phone" placeholder="Your Phone" required id="contactPhone" />
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Your Message" rows="4" required id="contactMessage"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="contactSubmitBtn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">
+            <span class="logo-icon">🙏</span>
+            <span class="logo-text">Devabhumi</span>
+          </a>
+          <p>Celebrating India's sacred temple heritage through technology and devotion.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#temples">Temples</a>
+          <a href="#search-section">Search</a>
+          <a href="#quiz-section">Quiz</a>
+        </div>
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+          <a href="/booking">Book Pooja</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <%= date %> Devabhumi — Sacred Temples of India. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    window.rapidApiKey = '<%= rapidApiKey %>';
+  </script>
+  <script src="js/devabhumi.js"></script>
+</body>
+
+</html>
