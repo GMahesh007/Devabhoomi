@@ -26,11 +26,6 @@
 - **E-Certification**: Pass with a score of 6 or above to receive a **personalized achievement certificate**.
 - **PDF Download**: Instantly download your high-resolution certificate using `jsPDF`.
 
-### 🛠️ Management Features
-- **Booking System**: Streamlined pooja and service booking (requires MongoDB).
-- **Public Announcements**: Keep track of events and temple news.
-- **Contact Integration**: Modern contact form with automated email notification support.
-
 ---
 
 ## 🚀 Tech Stack
