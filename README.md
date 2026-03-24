@@ -57,7 +57,7 @@
    ```env
    PORT=3000
    MONGO_URL=your_mongodb_connection_string (Optional)
-   # RapidAPI Key is configured in public/js/devabhumi.js
+   RapidAPI Key = your api key
    ```
 
 4. **Run the Application**
